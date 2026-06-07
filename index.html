@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Classy Mart — Premium Fashion, Sylhet</title>
+<meta name="description" content="Classy Mart — Premium clothing store in Dargahmahalla, Sylhet. Shop men's, women's, kids & traditional fashion at affordable prices."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ─── CSS Variables ─────────────────────────────────────────────── */
+:root {
+  --cream: #FAF7F2;
+  --white: #FFFFFF;
+  --black: #0A0A0A;
+  --charcoal: #1C1C1C;
+  --gray: #6B6B6B;
+  --light-gray: #E8E4DD;
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --gold-dark: #9E7B2F;
+  --beige: #EDE8DF;
+  --dark-beige: #D4CBBB;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-h: 72px;
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,0.18);
+}
+[data-theme="dark"] {
+  --cream: #111111;
+  --white: #1A1A1A;
+  --black: #F5F0E8;
+  --charcoal: #E8E4DD;
+  --gray: #999;
+  --light-gray: #2A2A2A;
+  --beige: #1E1E1E;
+  --dark-beige: #333;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+img { display: block; width: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+input, textarea, select { font-family: var(--font-body); }
+
+/* ─── Loader ────────────────────────────────────────────────────── */
+#loader {
+  position: fixed; inset: 0; background: var(--charcoal); z-index: 9999;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo {
+  font-family: var(--font-display); font-size: 3rem; color: var(--gold);
+  letter-spacing: 0.12em; font-weight: 300;
+  animation: loaderPulse 1.2s ease-in-out infinite alternate;
+}
+.loader-bar {
+  width: 180px; height: 1px; background: rgba(255,255,255,0.15); margin-top: 24px; overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%; background: var(--gold); width: 0%;
+  animation: loaderFill 1.8s ease forwards;
+}
+@keyframes loaderPulse { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes loaderFill { to { width: 100%; } }
+
+/* ─── Navigation ────────────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+[data-theme="dark"] #nav { background: rgba(17,17,17,0.92); }
+#nav.scrolled { border-color: var(--light-gray); box-shadow: var(--shadow-sm); }
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--charcoal);
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo span { font-size: 0.55rem; letter-spacing: 0.25em; font-family: var(--font-body); font-weight: 400; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 500; color: var(--gray);
+  position: relative; padding-bottom: 2px;
+  transition: color var(--transition);
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--charcoal); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; gap: 16px; align-items: center; }
+.nav-icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--charcoal); transition: background var(--transition);
+  position: relative;
+}
+.nav-icon-btn:hover { background: var(--light-gray); }
+.cart-badge {
+  position: absolute; top: 4px; right: 4px; width: 16px; height: 16px;
+  background: var(--gold); border-radius: 50%; font-size: 9px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; color: white;
+}
+.nav-cta {
+  padding: 10px 24px; background: var(--charcoal); color: var(--cream);
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+.nav-cta:hover { background: var(--gold); color: white; }
+.hamburger { display: none; flex-direction: column; gap: 5px; width: 24px; cursor: pointer; }
+.hamburger span { height: 1.5px; background: var(--charcoal); transition: all 0.3s; display: block; }
+
+/* ─── Mobile Nav ────────────────────────────────────────────────── */
+#mobile-nav {
+  display: none; position: fixed; inset: 0; background: var(--charcoal); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+}
+#mobile-nav.open { display: flex; }
+#mobile-nav a { font-family: var(--font-display); font-size: 2.2rem; color: var(--cream); font-weight: 300; letter-spacing: 0.06em; transition: color 0.2s; }
+#mobile-nav a:hover { color: var(--gold); }
+#mobile-nav-close { position: absolute; top: 24px; right: 28px; color: var(--cream); font-size: 1.5rem; cursor: pointer; }
+
+/* ─── Pages ─────────────────────────────────────────────────────── */
+.page { display: none; min-height: 100vh; padding-top: var(--nav-h); }
+.page.active { display: block; }
+
+/* ─── Hero ──────────────────────────────────────────────────────── */
+#hero {
+  height: calc(100vh - var(--nav-h)); min-height: 640px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-content {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 64px; background: var(--cream);
+}
+.hero-tag {
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); display: inline-block; }
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.05; color: var(--charcoal);
+  margin-bottom: 24px;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp 0.8s 0.3s ease forwards;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  font-size: 1rem; color: var(--gray); max-width: 360px; margin-bottom: 40px; line-height: 1.7;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.8s 0.5s ease forwards;
+}
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.8s 0.7s ease forwards;
+}
+.btn-primary {
+  padding: 14px 36px; background: var(--charcoal); color: var(--cream);
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  transition: background var(--transition), transform 0.2s;
+  border: 1px solid transparent;
+}
+.btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+.btn-outline {
+  padding: 14px 36px; background: transparent; color: var(--charcoal);
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  border: 1px solid var(--dark-beige); transition: all var(--transition);
+}
+.btn-outline:hover { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+.btn-whatsapp {
+  padding: 14px 36px; background: #25D366; color: white;
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  display: flex; align-items: center; gap: 8px; transition: background var(--transition), transform 0.2s;
+}
+.btn-whatsapp:hover { background: #1DA851; transform: translateY(-2px); }
+
+.hero-image-wrap {
+  position: relative; overflow: hidden;
+}
+.hero-image-wrap img { height: 100%; object-fit: cover; transition: transform 8s ease; }
+.hero-image-wrap:hover img { transform: scale(1.04); }
+.hero-image-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.15) 0%, transparent 60%);
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray);
+}
+.scroll-line {
+  width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 1.8s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0)} 50%{opacity:1;transform:scaleY(1)} }
+
+/* ─── Section Helpers ────────────────────────────────────────────── */
+.section { padding: 96px 48px; }
+.section-sm { padding: 64px 48px; }
+.section-label {
+  font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content:''; width:24px; height:1px; background:var(--gold); }
+.section-title {
+  font-family: var(--font-heading); font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400; line-height: 1.15; color: var(--charcoal); margin-bottom: 16px;
+}
+.section-sub { color: var(--gray); max-width: 520px; font-size: 0.95rem; line-height: 1.7; }
+.section-header { margin-bottom: 56px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-label { justify-content: center; }
+.section-header.center .section-label::before { display: none; }
+.section-header.center .section-sub { margin: 0 auto; }
+.divider { width: 48px; height: 2px; background: var(--gold); margin: 20px 0 0; }
+.section-header.center .divider { margin: 20px auto 0; }
+
+/* ─── Categories ─────────────────────────────────────────────────── */
+.categories-grid {
+  display: grid; grid-template-columns: repeat(5,1fr); gap: 16px;
+}
+.cat-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  aspect-ratio: 3/4;
+}
+.cat-card img {
+  height: 100%; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.cat-card:hover img { transform: scale(1.08); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 60%);
+  transition: opacity 0.3s;
+}
+.cat-card:hover .cat-overlay { opacity: 0.8; }
+.cat-info {
+  position: absolute; bottom: 24px; left: 20px; right: 20px; color: white;
+}
+.cat-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; margin-bottom: 4px; }
+.cat-count { font-size: 0.72rem; letter-spacing: 0.12em; opacity: 0.7; text-transform: uppercase; }
+.cat-arrow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0);
+  width: 48px; height: 48px; border: 1px solid rgba(255,255,255,0.7); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: white;
+  transition: transform 0.3s;
+}
+.cat-card:hover .cat-arrow { transform: translate(-50%,-50%) scale(1); }
+
+/* ─── Product Card ───────────────────────────────────────────────── */
+.products-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+}
+.product-card {
+  background: var(--white); position: relative; cursor: pointer;
+  transition: box-shadow var(--transition), transform var(--transition);
+  group: true;
+}
+.product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.product-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; }
+.product-img-wrap img { height: 100%; transition: transform 0.7s ease; }
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  padding: 4px 10px; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600;
+}
+.badge-new { background: var(--charcoal); color: var(--cream); }
+.badge-sale { background: #E63946; color: white; }
+.badge-popular { background: var(--gold); color: white; }
+.product-wishlist {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+  border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s; box-shadow: var(--shadow-sm);
+  color: var(--gray);
+}
+.product-card:hover .product-wishlist { opacity: 1; }
+.product-wishlist.wishlisted { color: #E63946; opacity: 1; }
+.product-wishlist:hover { color: #E63946; }
+.product-quick {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(28,28,28,0.92); color: var(--cream);
+  padding: 12px; text-align: center;
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  transform: translateY(100%); transition: transform 0.3s ease;
+}
+.product-card:hover .product-quick { transform: translateY(0); }
+.product-info { padding: 16px; }
+.product-cat { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.product-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; color: var(--charcoal); margin-bottom: 8px; }
+.product-price { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.price-current { font-weight: 600; color: var(--charcoal); font-size: 1rem; }
+.price-old { font-size: 0.85rem; color: var(--gray); text-decoration: line-through; }
+.price-discount { font-size: 0.7rem; color: #E63946; font-weight: 600; }
+.btn-add-cart {
+  width: 100%; padding: 10px; background: var(--charcoal); color: var(--cream);
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  transition: background var(--transition);
+}
+.btn-add-cart:hover { background: var(--gold); }
+
+/* ─── Promo Banner ───────────────────────────────────────────────── */
+#promo-banner {
+  background: var(--charcoal); color: var(--cream);
+  padding: 80px 48px; text-align: center; position: relative; overflow: hidden;
+}
+#promo-banner::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.15) 0%, transparent 60%);
+  animation: promoGlow 4s ease-in-out infinite alternate;
+}
+@keyframes promoGlow { from{transform:scale(0.9)} to{transform:scale(1.1)} }
+.promo-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.promo-title { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,5rem); font-weight: 300; margin-bottom: 8px; }
+.promo-title em { font-style: italic; color: var(--gold); }
+.promo-sub { font-size: 1rem; color: rgba(255,255,255,0.6); margin-bottom: 36px; }
+.promo-timer { display: flex; gap: 24px; justify-content: center; margin-bottom: 40px; }
+.timer-block { text-align: center; }
+.timer-num {
+  font-family: var(--font-display); font-size: 2.5rem; font-weight: 300; color: var(--gold);
+  display: block; line-height: 1;
+}
+.timer-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.timer-sep { font-family: var(--font-display); font-size: 2rem; color: var(--gold); align-self: flex-start; margin-top: 4px; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ─── Stats ──────────────────────────────────────────────────────── */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  background: var(--beige); border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray);
+}
+.stat-item { padding: 48px 32px; text-align: center; border-right: 1px solid var(--light-gray); }
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display); font-size: 3.2rem; font-weight: 300; color: var(--charcoal);
+  line-height: 1; margin-bottom: 8px;
+}
+.stat-num span { color: var(--gold); }
+.stat-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+
+/* ─── Reviews ────────────────────────────────────────────────────── */
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.review-card {
+  background: var(--white); padding: 36px 32px;
+  border: 1px solid var(--light-gray); position: relative;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.review-card::before {
+  content: '\201C'; font-family: var(--font-display); font-size: 5rem; line-height: 1;
+  color: var(--gold-light); position: absolute; top: 16px; right: 24px; opacity: 0.5;
+}
+.review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; letter-spacing: 2px; }
+.review-text { font-size: 0.9rem; color: var(--gray); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar {
+  width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  background: var(--light-gray); flex-shrink: 0;
+}
+.reviewer-name { font-weight: 500; font-size: 0.9rem; color: var(--charcoal); }
+.reviewer-loc { font-size: 0.75rem; color: var(--gray); }
+
+/* ─── Location ───────────────────────────────────────────────────── */
+.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.location-info {
+  background: var(--charcoal); color: var(--cream); padding: 72px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.location-info .section-label { color: var(--gold-light); }
+.location-info .section-label::before { background: var(--gold-light); }
+.location-info .section-title { color: var(--cream); }
+.location-detail { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+.location-icon { color: var(--gold); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+.location-text p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+.location-text strong { color: white; display: block; margin-bottom: 2px; }
+.map-wrap { position: relative; }
+.map-wrap iframe { width: 100%; height: 100%; min-height: 480px; border: none; display: block; }
+
+/* ─── Newsletter ─────────────────────────────────────────────────── */
+#newsletter {
+  background: var(--beige); padding: 80px 48px; text-align: center;
+}
+.newsletter-form { display: flex; max-width: 500px; margin: 32px auto 0; gap: 0; }
+.newsletter-input {
+  flex: 1; padding: 14px 20px; border: 1px solid var(--dark-beige); background: var(--white);
+  font-size: 0.9rem; outline: none; color: var(--charcoal); transition: border-color 0.2s;
+}
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-btn {
+  padding: 14px 28px; background: var(--charcoal); color: var(--cream);
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  transition: background var(--transition);
+}
+.newsletter-btn:hover { background: var(--gold); }
+
+/* ─── Footer ─────────────────────────────────────────────────────── */
+footer {
+  background: var(--charcoal); color: rgba(255,255,255,0.7);
+  padding: 64px 48px 32px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+.footer-brand .nav-logo { color: var(--cream); margin-bottom: 16px; }
+.footer-desc { font-size: 0.85rem; line-height: 1.8; max-width: 280px; margin-bottom: 24px; }
+.footer-socials { display: flex; gap: 12px; }
+.social-btn {
+  width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6);
+  transition: all 0.2s; font-size: 0.85rem;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 20px; font-weight: 500;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem;
+}
+.footer-payments { display: flex; gap: 8px; }
+.payment-badge {
+  padding: 4px 10px; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
+  font-size: 0.7rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em;
+}
+
+/* ─── Shop Page ──────────────────────────────────────────────────── */
+.shop-header {
+  background: var(--beige); padding: 56px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--light-gray);
+}
+.shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding: 48px; }
+.shop-filters { position: sticky; top: calc(var(--nav-h) + 24px); height: fit-content; }
+.filter-section { margin-bottom: 36px; }
+.filter-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--charcoal); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--light-gray); }
+.filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+.filter-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); }
+.filter-option label { font-size: 0.85rem; color: var(--gray); cursor: pointer; }
+.filter-option label:hover { color: var(--charcoal); }
+.price-range { width: 100%; accent-color: var(--gold); }
+.shop-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.shop-search {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--light-gray); padding: 10px 16px; background: var(--white); width: 280px;
+}
+.shop-search input { border: none; background: none; outline: none; font-size: 0.88rem; width: 100%; color: var(--charcoal); }
+.shop-sort select { padding: 10px 16px; border: 1px solid var(--light-gray); background: var(--white); font-size: 0.85rem; color: var(--gray); outline: none; cursor: pointer; }
+.shop-count { font-size: 0.82rem; color: var(--gray); }
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-pill {
+  padding: 6px 14px; border: 1px solid var(--light-gray); background: var(--white);
+  font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gray); cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-pill.active { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+
+/* ─── Product Detail ─────────────────────────────────────────────── */
+.product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 48px; align-items: start; }
+.pd-images { position: sticky; top: calc(var(--nav-h) + 24px); }
+.pd-main-img { aspect-ratio: 3/4; overflow: hidden; margin-bottom: 12px; }
+.pd-main-img img { height: 100%; }
+.pd-thumbs { display: flex; gap: 8px; }
+.pd-thumb { width: 72px; height: 96px; overflow: hidden; cursor: pointer; opacity: 0.6; transition: opacity 0.2s; border: 2px solid transparent; }
+.pd-thumb.active { opacity: 1; border-color: var(--gold); }
+.pd-thumb:hover { opacity: 1; }
+.pd-breadcrumb { font-size: 0.75rem; color: var(--gray); margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+.pd-breadcrumb a:hover { color: var(--gold); }
+.pd-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 300; line-height: 1.2; margin-bottom: 12px; }
+.pd-price-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.pd-price { font-size: 1.8rem; font-weight: 600; color: var(--charcoal); }
+.pd-old { font-size: 1.1rem; color: var(--gray); text-decoration: line-through; }
+.pd-save { font-size: 0.75rem; padding: 4px 10px; background: #E63946; color: white; font-weight: 600; }
+.pd-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.8; margin-bottom: 28px; }
+.pd-section-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
+.size-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.size-btn {
+  min-width: 48px; height: 48px; padding: 0 12px; border: 1px solid var(--light-gray);
+  background: var(--white); font-size: 0.82rem; font-weight: 500; color: var(--gray);
+  cursor: pointer; transition: all 0.2s;
+}
+.size-btn.active { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+.size-btn:hover:not(.active) { border-color: var(--charcoal); color: var(--charcoal); }
+.color-grid { display: flex; gap: 10px; margin-bottom: 24px; }
+.color-btn {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s;
+  outline: 2px solid transparent; outline-offset: 3px;
+}
+.color-btn.active { outline-color: var(--charcoal); }
+.color-btn:hover { transform: scale(1.15); }
+.qty-row { display: flex; align-items: center; gap: 0; margin-bottom: 28px; border: 1px solid var(--light-gray); width: fit-content; }
+.qty-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--white); color: var(--charcoal); cursor: pointer; font-size: 1.2rem; transition: background 0.2s; }
+.qty-btn:hover { background: var(--light-gray); }
+.qty-num { width: 56px; height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 600; border-left: 1px solid var(--light-gray); border-right: 1px solid var(--light-gray); }
+.pd-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.pd-btns .btn-primary { flex: 1; padding: 16px; font-size: 0.78rem; }
+.pd-btns .btn-outline { flex: 1; padding: 16px; font-size: 0.78rem; }
+.pd-trust { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--light-gray); }
+.trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--gray); }
+.trust-icon { color: var(--gold); }
+
+/* ─── Cart ───────────────────────────────────────────────────────── */
+.cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; padding: 48px; align-items: start; }
+.cart-items {}
+.cart-item {
+  display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; align-items: start;
+  padding: 24px 0; border-bottom: 1px solid var(--light-gray);
+}
+.cart-item-img { aspect-ratio: 3/4; overflow: hidden; }
+.cart-item-img img { height: 100%; }
+.cart-item-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; margin-bottom: 4px; }
+.cart-item-meta { font-size: 0.78rem; color: var(--gray); margin-bottom: 16px; }
+.cart-item-qty { display: flex; align-items: center; border: 1px solid var(--light-gray); width: fit-content; }
+.cart-item-qty button { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; background: none; transition: background 0.2s; }
+.cart-item-qty button:hover { background: var(--light-gray); }
+.cart-item-qty span { width: 40px; text-align: center; font-weight: 600; font-size: 0.9rem; }
+.cart-item-price { text-align: right; }
+.cart-item-total { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; color: var(--charcoal); }
+.cart-remove { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); cursor: pointer; margin-top: 8px; display: block; text-align: right; }
+.cart-remove:hover { color: #E63946; }
+.cart-summary {
+  background: var(--white); border: 1px solid var(--light-gray); padding: 32px;
+  position: sticky; top: calc(var(--nav-h) + 24px);
+}
+.cart-summary h3 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 24px; }
+.summary-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--light-gray); font-size: 0.9rem; }
+.summary-row.total { font-weight: 600; font-size: 1.1rem; border-bottom: none; padding-top: 16px; }
+.btn-checkout { width: 100%; padding: 16px; background: var(--charcoal); color: var(--cream); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-top: 20px; transition: background 0.2s; }
+.btn-checkout:hover { background: var(--gold); }
+
+/* ─── Checkout ───────────────────────────────────────────────────── */
+.checkout-layout { display: grid; grid-template-columns: 1fr 400px; gap: 40px; padding: 48px; }
+.form-section { margin-bottom: 32px; }
+.form-section h3 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--light-gray); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--charcoal); }
+.form-input {
+  padding: 12px 16px; border: 1px solid var(--light-gray); background: var(--white);
+  font-size: 0.9rem; color: var(--charcoal); outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--gold); }
+.payment-options { display: flex; flex-direction: column; gap: 12px; }
+.payment-opt {
+  display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+  border: 1px solid var(--light-gray); cursor: pointer; transition: border-color 0.2s;
+  background: var(--white);
+}
+.payment-opt:hover { border-color: var(--gold); }
+.payment-opt input[type="radio"] { accent-color: var(--gold); }
+.payment-opt-label { font-size: 0.88rem; font-weight: 500; }
+.payment-opt-sub { font-size: 0.75rem; color: var(--gray); }
+.order-summary-card { background: var(--beige); padding: 28px; border: 1px solid var(--light-gray); }
+.order-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--light-gray); font-size: 0.88rem; }
+.place-order-btn { width: 100%; padding: 18px; background: var(--charcoal); color: var(--cream); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-top: 20px; transition: background 0.2s; }
+.place-order-btn:hover { background: var(--gold); }
+
+/* ─── About ──────────────────────────────────────────────────────── */
+.about-hero {
+  background: var(--charcoal); color: var(--cream); padding: 120px 48px; text-align: center;
+}
+.about-hero .section-title { color: var(--cream); }
+.about-content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding: 80px 80px; align-items: center; }
+.about-text .section-title { margin-bottom: 20px; }
+.about-text p { font-size: 0.95rem; color: var(--gray); line-height: 1.9; margin-bottom: 16px; }
+.about-img { aspect-ratio: 4/5; overflow: hidden; }
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 0 48px 80px; }
+.value-card { padding: 36px 28px; background: var(--white); border: 1px solid var(--light-gray); text-align: center; }
+.value-icon { font-size: 2rem; margin-bottom: 16px; }
+.value-title { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 10px; }
+.value-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+
+/* ─── Contact ────────────────────────────────────────────────────── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.contact-form-side { padding: 80px 64px; }
+.contact-info-side { background: var(--charcoal); color: var(--cream); padding: 80px 64px; }
+.contact-info-side .section-label { color: var(--gold); }
+.contact-info-side .section-title { color: var(--cream); }
+.contact-item { display: flex; gap: 16px; margin-bottom: 28px; }
+.contact-icon { color: var(--gold); font-size: 1.1rem; margin-top: 2px; }
+.contact-item p { color: rgba(255,255,255,0.7); font-size: 0.88rem; }
+.contact-item strong { color: white; display: block; margin-bottom: 4px; }
+.contact-form .form-input { margin-bottom: 16px; }
+.contact-submit { padding: 14px 36px; background: var(--charcoal); color: var(--cream); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; transition: background 0.2s; }
+.contact-submit:hover { background: var(--gold); }
+
+/* ─── Floating Buttons ───────────────────────────────────────────── */
+#float-wa {
+  position: fixed; bottom: 32px; right: 32px; z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: white;
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  animation: floatWA 2s ease-in-out infinite alternate;
+  transition: transform 0.2s;
+}
+#float-wa:hover { transform: scale(1.1); }
+@keyframes floatWA { from{transform:translateY(0)} to{transform:translateY(-6px)} }
+
+/* ─── Dark Mode Toggle ───────────────────────────────────────────── */
+#dark-toggle {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--charcoal); transition: background var(--transition); font-size: 1rem;
+}
+#dark-toggle:hover { background: var(--light-gray); }
+
+/* ─── Animations ─────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── Glassmorphism ──────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ─── Success Modal ──────────────────────────────────────────────── */
+#success-modal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000;
+  align-items: center; justify-content: center;
+}
+#success-modal.open { display: flex; }
+.success-card {
+  background: var(--white); padding: 56px 48px; text-align: center; max-width: 420px; width: 90%;
+  animation: modalIn 0.4s ease;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+.success-icon { font-size: 3rem; margin-bottom: 16px; }
+.success-title { font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 8px; }
+.success-sub { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; }
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .categories-grid { grid-template-columns: repeat(3,1fr); }
+  .products-grid { grid-template-columns: repeat(3,1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .about-content-grid { padding: 48px; }
+}
+@media (max-width: 768px) {
+  #nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-image-wrap { display: none; }
+  .hero-content { padding: 48px 24px; }
+  .section { padding: 64px 24px; }
+  .section-sm { padding: 48px 24px; }
+  .categories-grid { grid-template-columns: repeat(2,1fr); }
+  .products-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .location-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .shop-layout { grid-template-columns: 1fr; padding: 24px; }
+  .shop-filters { position: static; }
+  .product-detail-grid { grid-template-columns: 1fr; padding: 24px; }
+  .pd-images { position: static; }
+  .cart-layout { grid-template-columns: 1fr; padding: 24px; }
+  .checkout-layout { grid-template-columns: 1fr; padding: 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-content-grid { grid-template-columns: 1fr; padding: 32px 24px; }
+  .values-grid { grid-template-columns: 1fr; padding: 0 24px 48px; }
+  .promo-timer { gap: 12px; }
+  .newsletter-form { flex-direction: column; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+@media (max-width: 480px) {
+  .categories-grid { grid-template-columns: repeat(2,1fr); }
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-title { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">Classy Mart</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    Classy Mart
+    <span>Sylhet, Bangladesh</span>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('shop')">Shop</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button id="dark-toggle" onclick="toggleDark()" title="Toggle Dark Mode">☀️</button>
+    <button class="nav-icon-btn" onclick="showPage('shop')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon-btn" onclick="showPage('cart')" id="cart-btn">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-cta" onclick="showPage('shop')">Shop Now</button>
+    <div class="hamburger" onclick="openMobileNav()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div id="mobile-nav">
+  <span id="mobile-nav-close" onclick="closeMobileNav()">✕</span>
+  <a href="#" onclick="showPage('home');closeMobileNav()">Home</a>
+  <a href="#" onclick="showPage('shop');closeMobileNav()">Shop</a>
+  <a href="#" onclick="showPage('about');closeMobileNav()">About</a>
+  <a href="#" onclick="showPage('contact');closeMobileNav()">Contact</a>
+  <a href="#" onclick="showPage('cart');closeMobileNav()">Cart</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">New Collection 2026</div>
+      <h1 class="hero-title">Style Meets<br><em>Elegance</em></h1>
+      <p class="hero-sub">Premium Fashion for Everyday Confidence. Discover curated collections for men, women & young adults in Sylhet.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+        <a class="btn-whatsapp" href="https://wa.me/8801778208855" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80" alt="Fashion Hero"/>
+      <div class="hero-image-overlay"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-item fade-up">
+      <div class="stat-num"><span id="stat1">0</span><span>+</span></div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num"><span id="stat2">0</span><span>+</span></div>
+      <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num"><span id="stat3">0</span></div>
+      <div class="stat-label">Years Serving Sylhet</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num"><span id="stat4">0</span><span>%</span></div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="section fade-up">
+    <div class="section-header center">
+      <div class="section-label">Browse</div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">Explore our curated collections for every style and occasion</p>
+      <div class="divider"></div>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card fade-up" onclick="filterShop('men')">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men's Collection"/>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div class="cat-name">Men's Collection</div>
+          <div class="cat-count">120+ Styles</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card fade-up" onclick="filterShop('women')">
+        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80" alt="Women's Collection"/>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div class="cat-name">Women's Collection</div>
+          <div class="cat-count">180+ Styles</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card fade-up" onclick="filterShop('casual')">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Casual Wear"/>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div class="cat-name">Casual Wear</div>
+          <div class="cat-count">95+ Styles</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card fade-up" onclick="filterShop('traditional')">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=600&q=80" alt="Traditional Wear"/>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div class="cat-name">Traditional Wear</div>
+          <div class="cat-count">60+ Styles</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card fade-up" onclick="filterShop('kids')">
+        <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=600&q=80" alt="Kids Collection"/>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div class="cat-name">Kids Collection</div>
+          <div class="cat-count">75+ Styles</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="section" style="background:var(--beige)">
+    <div class="section-header center fade-up">
+      <div class="section-label">Trending</div>
+      <h2 class="section-title">Best Sellers</h2>
+      <p class="section-sub">Our most-loved pieces, chosen by customers across Sylhet</p>
+      <div class="divider"></div>
+    </div>
+    <div class="products-grid" id="home-products">
+      <!-- Rendered by JS -->
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <button class="btn-outline" onclick="showPage('shop')">View All Products</button>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <section id="promo-banner">
+    <div class="promo-label">Limited Time Offer</div>
+    <h2 class="promo-title">Up to <em>30% Off</em><br>New Arrivals</h2>
+    <p class="promo-sub">Exclusive discounts on premium collections. Don't miss out!</p>
+    <div class="promo-timer">
+      <div class="timer-block"><span class="timer-num" id="t-h">00</span><div class="timer-label">Hours</div></div>
+      <div class="timer-sep">:</div>
+      <div class="timer-block"><span class="timer-num" id="t-m">00</span><div class="timer-label">Minutes</div></div>
+      <div class="timer-sep">:</div>
+      <div class="timer-block"><span class="timer-num" id="t-s">00</span><div class="timer-label">Seconds</div></div>
+    </div>
+    <button class="btn-primary" onclick="showPage('shop')">Shop the Sale</button>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section fade-up">
+    <div class="section-header center">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">What Customers Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid" id="reviews-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- Location -->
+  <div class="location-grid fade-up">
+    <div class="location-info">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Visit Our Store</h2>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:36px;line-height:1.7">Come visit us in person and experience our full collection. Our friendly team is ready to help you find the perfect outfit.</p>
+      <div class="location-detail">
+        <div class="location-icon">📍</div>
+        <div class="location-text">
+          <strong>Address</strong>
+          <p>Dargahmahalla, Sylhet, Bangladesh</p>
+        </div>
+      </div>
+      <div class="location-detail">
+        <div class="location-icon">📞</div>
+        <div class="location-text">
+          <strong>Phone & WhatsApp</strong>
+          <p>+880 1778-208855</p>
+        </div>
+      </div>
+      <div class="location-detail">
+        <div class="location-icon">🕐</div>
+        <div class="location-text">
+          <strong>Store Hours</strong>
+          <p>Sat–Thu: 10:00 AM – 9:00 PM<br>Fri: 2:00 PM – 9:00 PM</p>
+        </div>
+      </div>
+      <a href="https://wa.me/8801778208855" target="_blank" class="btn-whatsapp" style="margin-top:24px;display:inline-flex">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3617.128!2d91.871!3d24.897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3751ab3b4e5c7f91%3A0x3a7ff8f8c9e0a2e0!2sDargahmahalla%2C+Sylhet!5e0!3m2!1sen!2sbd!4v1620000000000" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div id="newsletter">
+    <div class="section-label" style="justify-content:center;margin-bottom:8px"><span>Stay Updated</span></div>
+    <h2 class="section-title" style="text-align:center">Subscribe to Our Newsletter</h2>
+    <p style="text-align:center;color:var(--gray);font-size:0.9rem">Get exclusive offers, new arrivals and style tips delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Your email address" id="newsletter-email"/>
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Classy Mart<span>Sylhet, Bangladesh</span></div>
+        <p class="footer-desc">Your trusted neighborhood clothing store in Dargahmahalla, Sylhet. Premium fashion at prices that make sense for Bangladesh.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">f</a>
+          <a href="https://wa.me/8801778208855" class="social-btn" target="_blank">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49 11.815 11.815 0 0012.05 0"/></svg>
+          </a>
+          <a href="#" class="social-btn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="#" onclick="showPage('cart')">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#" onclick="filterShop('men')">Men's Wear</a></li>
+          <li><a href="#" onclick="filterShop('women')">Women's Wear</a></li>
+          <li><a href="#" onclick="filterShop('kids')">Kids Collection</a></li>
+          <li><a href="#" onclick="filterShop('traditional')">Traditional Wear</a></li>
+          <li><a href="#" onclick="filterShop('casual')">Casual Wear</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Dargahmahalla, Sylhet</a></li>
+          <li><a href="tel:+8801778208855">+880 1778-208855</a></li>
+          <li><a href="https://wa.me/8801778208855" target="_blank">WhatsApp Chat</a></li>
+          <li><a href="#">info@classymart.com.bd</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Classy Mart. All rights reserved.</span>
+      <div class="footer-payments">
+        <span class="payment-badge">bKash</span>
+        <span class="payment-badge">Nagad</span>
+        <span class="payment-badge">Cash</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SHOP PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-shop" class="page">
+  <div class="shop-header">
+    <div>
+      <div class="section-label">Explore</div>
+      <h1 class="section-title">All Products</h1>
+    </div>
+    <div class="shop-search">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search products..." id="search-input" oninput="searchProducts()"/>
+    </div>
+  </div>
+  <div class="shop-layout">
+    <aside class="shop-filters">
+      <div class="filter-section">
+        <div class="filter-title">Categories</div>
+        <div class="filter-option"><input type="checkbox" id="f-men" onchange="applyFilters()"><label for="f-men">Men's Wear</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-women" onchange="applyFilters()"><label for="f-women">Women's Wear</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-kids" onchange="applyFilters()"><label for="f-kids">Kids Collection</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-traditional" onchange="applyFilters()"><label for="f-traditional">Traditional Wear</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-casual" onchange="applyFilters()"><label for="f-casual">Casual Wear</label></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-title">Max Price (৳)</div>
+        <input type="range" class="price-range" min="500" max="5000" value="5000" id="price-filter" oninput="updatePriceLabel(this.value);applyFilters()"/>
+        <div style="font-size:0.82rem;color:var(--gray);margin-top:6px">Up to ৳<span id="price-label">5000</span></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-title">Sort By</div>
+        <select style="width:100%;padding:10px;border:1px solid var(--light-gray);background:var(--white);font-size:0.85rem;color:var(--gray);outline:none" onchange="sortProducts(this.value)" id="sort-sel">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </aside>
+    <div>
+      <div class="filter-pills" id="filter-pills">
+        <div class="filter-pill active" onclick="setPillFilter('all',this)">All</div>
+        <div class="filter-pill" onclick="setPillFilter('men',this)">Men</div>
+        <div class="filter-pill" onclick="setPillFilter('women',this)">Women</div>
+        <div class="filter-pill" onclick="setPillFilter('kids',this)">Kids</div>
+        <div class="filter-pill" onclick="setPillFilter('traditional',this)">Traditional</div>
+        <div class="filter-pill" onclick="setPillFilter('casual',this)">Casual</div>
+      </div>
+      <div class="shop-toolbar">
+        <div class="shop-count" id="shop-count">Showing 40 products</div>
+      </div>
+      <div class="products-grid" id="shop-products"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- PRODUCT DETAIL PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-product" class="page">
+  <div class="product-detail-grid">
+    <div class="pd-images">
+      <div class="pd-main-img"><img id="pd-main-img" src="" alt="Product"/></div>
+      <div class="pd-thumbs" id="pd-thumbs"></div>
+    </div>
+    <div>
+      <div class="pd-breadcrumb">
+        <a href="#" onclick="showPage('home')">Home</a> /
+        <a href="#" onclick="showPage('shop')">Shop</a> /
+        <span id="pd-cat-label">–</span>
+      </div>
+      <h1 class="pd-title" id="pd-name">–</h1>
+      <div class="pd-price-row">
+        <span class="pd-price" id="pd-price">৳0</span>
+        <span class="pd-old" id="pd-old"></span>
+        <span class="pd-save" id="pd-save"></span>
+      </div>
+      <p class="pd-desc" id="pd-desc">–</p>
+      <div class="pd-section-label">Select Size</div>
+      <div class="size-grid" id="pd-sizes"></div>
+      <div class="pd-section-label">Select Color</div>
+      <div class="color-grid" id="pd-colors"></div>
+      <div class="pd-section-label">Quantity</div>
+      <div class="qty-row">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-num" id="pd-qty">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <div class="pd-btns">
+        <button class="btn-primary" onclick="addCurrentToCart()">Add to Cart</button>
+        <a class="btn-whatsapp" href="https://wa.me/8801778208855" target="_blank" style="display:flex;align-items:center;gap:8px;padding:16px 24px;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49 11.815 11.815 0 0012.05 0"/></svg>
+          Buy via WhatsApp
+        </a>
+      </div>
+      <div class="pd-trust">
+        <div class="trust-item"><span class="trust-icon">🚚</span> Free delivery in Sylhet</div>
+        <div class="trust-item"><span class="trust-icon">↩</span> Easy 7-day returns</div>
+        <div class="trust-item"><span class="trust-icon">✓</span> Quality guaranteed</div>
+      </div>
+      <div style="margin-top:40px">
+        <h3 style="font-family:var(--font-heading);font-size:1.2rem;margin-bottom:24px">Related Products</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" id="related-products"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CART PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-cart" class="page">
+  <div style="padding:48px 48px 24px;border-bottom:1px solid var(--light-gray)">
+    <div class="section-label">Review</div>
+    <h1 class="section-title">Your Cart</h1>
+  </div>
+  <div class="cart-layout" id="cart-layout">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHECKOUT PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-checkout" class="page">
+  <div style="padding:48px 48px 24px;border-bottom:1px solid var(--light-gray)">
+    <div class="section-label">Order</div>
+    <h1 class="section-title">Checkout</h1>
+  </div>
+  <div class="checkout-layout">
+    <div>
+      <div class="form-section">
+        <h3>Delivery Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input class="form-input" type="text" placeholder="Your full name" id="co-name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input class="form-input" type="tel" placeholder="01XXXXXXXXX" id="co-phone"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Full Address *</label>
+          <input class="form-input" type="text" placeholder="House no, Road, Area" id="co-address"/>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Area / Thana</label>
+            <input class="form-input" type="text" placeholder="e.g. Dargahmahalla" id="co-area"/>
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input class="form-input" type="text" placeholder="Sylhet" id="co-city" value="Sylhet"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Order Notes (Optional)</label>
+          <textarea class="form-input" rows="3" placeholder="Any special instructions..."></textarea>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="cod" checked/>
+            <div>
+              <div class="payment-opt-label">💵 Cash on Delivery</div>
+              <div class="payment-opt-sub">Pay when your order arrives</div>
+            </div>
+          </label>
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="bkash"/>
+            <div>
+              <div class="payment-opt-label">📱 bKash</div>
+              <div class="payment-opt-sub">Send to: 01778208855</div>
+            </div>
+          </label>
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="nagad"/>
+            <div>
+              <div class="payment-opt-label">💳 Nagad</div>
+              <div class="payment-opt-sub">Send to: 01778208855</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="order-summary-card">
+        <h3 style="font-family:var(--font-heading);font-size:1.2rem;margin-bottom:20px">Order Summary</h3>
+        <div id="checkout-items"></div>
+        <div style="padding-top:16px;border-top:1px solid var(--light-gray)">
+          <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">৳0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="co-delivery">৳60</span></div>
+          <div class="summary-row total"><span>Total</span><span id="co-total">৳0</span></div>
+        </div>
+        <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- ABOUT PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-label" style="justify-content:center;color:var(--gold);margin-bottom:12px"><span>Our Story</span></div>
+    <h1 class="section-title" style="color:var(--cream);font-size:clamp(2.5rem,5vw,4.5rem)">About Classy Mart</h1>
+    <p style="color:rgba(255,255,255,0.6);max-width:560px;margin:16px auto 0;font-size:1rem;line-height:1.7">A trusted neighborhood fashion destination in the heart of Sylhet, serving our community with quality and care since 2018.</p>
+  </div>
+  <div class="about-content-grid fade-up">
+    <div class="about-text">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Fashion You Can Trust</h2>
+      <div class="divider" style="margin-bottom:24px"></div>
+      <p>Classy Mart was founded with a simple but powerful vision: to bring premium, stylish fashion to everyday people in Sylhet at prices that are genuinely affordable. Located in Dargahmahalla, our store has become a beloved destination for fashion-conscious men, women, and young adults across the city.</p>
+      <p>We carefully curate every piece in our collection — from traditional Panjabis and Sarees to modern casual wear and international-style clothing — ensuring that every customer leaves our store feeling confident, stylish, and satisfied.</p>
+      <p>Our team is passionate about fashion and deeply committed to customer satisfaction. Whether you visit us in-store or reach out via WhatsApp, we're always happy to help you find the perfect outfit for any occasion.</p>
+      <div style="display:flex;gap:32px;margin-top:32px">
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:2.8rem;font-weight:300;color:var(--gold)">8+</div>
+          <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray)">Years in Business</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:2.8rem;font-weight:300;color:var(--gold)">5K+</div>
+          <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray)">Happy Customers</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:2.8rem;font-weight:300;color:var(--gold)">500+</div>
+          <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray)">Products</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80" alt="Classy Mart Store" style="height:100%"/>
+    </div>
+  </div>
+  <div class="values-grid fade-up">
+    <div class="value-card">
+      <div class="value-icon">✦</div>
+      <h3 class="value-title">Premium Quality</h3>
+      <p class="value-desc">Every piece in our collection is selected for its quality, craftsmanship, and style. We never compromise on the standards our customers deserve.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">♡</div>
+      <h3 class="value-title">Customer First</h3>
+      <p class="value-desc">Our customers are the heart of everything we do. From personalized service in-store to quick WhatsApp support, your satisfaction is our priority.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">◈</div>
+      <h3 class="value-title">Affordable Luxury</h3>
+      <p class="value-desc">We believe that great fashion shouldn't break the bank. Our prices are designed with the everyday Sylheti family in mind.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CONTACT PAGE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div style="padding:72px 48px 48px;border-bottom:1px solid var(--light-gray)">
+    <div class="section-label">Get in Touch</div>
+    <h1 class="section-title">Contact Us</h1>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-form-side">
+      <h2 style="font-family:var(--font-heading);font-size:1.8rem;margin-bottom:8px">Send a Message</h2>
+      <p style="color:var(--gray);font-size:0.9rem;margin-bottom:32px">We'll get back to you within a few hours.</p>
+      <div class="contact-form">
+        <div class="form-grid" style="gap:16px;margin-bottom:0">
+          <input class="form-input" type="text" placeholder="Your Name" id="ct-name"/>
+          <input class="form-input" type="tel" placeholder="Phone Number" id="ct-phone"/>
+        </div>
+        <input class="form-input" type="email" placeholder="Email Address" id="ct-email" style="width:100%;margin-top:16px"/>
+        <textarea class="form-input" rows="5" placeholder="Your message..." id="ct-msg" style="width:100%;margin-top:16px;resize:vertical"></textarea>
+        <button class="contact-submit" style="margin-top:20px" onclick="sendContactForm()">Send Message</button>
+      </div>
+    </div>
+    <div class="contact-info-side">
+      <div class="section-label">Our Details</div>
+      <h2 class="section-title" style="margin-bottom:32px">Classy Mart</h2>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><strong>Address</strong><p>Dargahmahalla, Sylhet, Bangladesh</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><strong>Phone</strong><p>+880 1778-208855</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div><strong>WhatsApp</strong><p><a href="https://wa.me/8801778208855" target="_blank" style="color:rgba(255,255,255,0.7)">Chat with us: 01778208855</a></p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div><strong>Store Hours</strong><p>Sat–Thu: 10 AM – 9 PM<br>Friday: 2 PM – 9 PM</p></div>
+      </div>
+      <div style="margin-top:32px;aspect-ratio:16/9;overflow:hidden">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3617.128!2d91.871!3d24.897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3751ab3b4e5c7f91%3A0x3a7ff8f8c9e0a2e0!2sDargahmahalla%2C+Sylhet!5e0!3m2!1sen!2sbd!4v1620000000000" style="width:100%;height:100%;border:none" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a id="float-wa" href="https://wa.me/8801778208855" target="_blank" title="Chat on WhatsApp">
+  <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49 11.815 11.815 0 0012.05 0"/></svg>
+</a>
+
+<!-- Success Modal -->
+<div id="success-modal">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <div class="success-title" id="modal-title">Order Placed!</div>
+    <p class="success-sub" id="modal-sub">Thank you! We'll contact you on WhatsApp to confirm your order.</p>
+    <button class="btn-primary" onclick="closeModal();showPage('home')">Back to Home</button>
+  </div>
+</div>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────
+const PRODUCTS = [
+  // Men's
+  {id:1,name:'Classic Polo Shirt',cat:'men',price:950,oldPrice:1200,badge:'sale',img:'https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#000000','#2563EB','#DC2626'],desc:'Premium cotton polo shirt, perfect for casual and semi-formal occasions. Breathable fabric with a refined fit.',new:false},
+  {id:2,name:'Premium T-Shirt',cat:'men',price:650,oldPrice:800,badge:'popular',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',sizes:['S','M','L','XL'],colors:['#FFFFFF','#000000','#1C1C1C','#6B7280'],desc:'Soft premium cotton tee with a modern fit. Available in versatile solid colors.',new:false},
+  {id:3,name:'Formal Dress Shirt',cat:'men',price:1250,oldPrice:1500,badge:'new',img:'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#BFDBFE','#FEF3C7'],desc:'Crisp formal shirt for office and special occasions. Wrinkle-resistant fabric for all-day confidence.',new:true},
+  {id:4,name:'Premium Jeans',cat:'men',price:1800,oldPrice:2200,badge:'sale',img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80',sizes:['28','30','32','34','36'],colors:['#1E3A5F','#374151','#000000'],desc:'High-quality denim jeans with modern slim fit. Durable stitching and comfortable stretch fabric.',new:false},
+  {id:5,name:'Eid Special Panjabi',cat:'traditional',price:1650,oldPrice:2000,badge:'popular',img:'https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#F9F7F0','#E8D5A3'],desc:'Elegant Panjabi crafted for Eid and special occasions. Fine fabric with hand-embroidered details.',new:false},
+  {id:6,name:'Casual Chinos',cat:'men',price:1400,oldPrice:1700,badge:null,img:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80',sizes:['28','30','32','34'],colors:['#C4A882','#374151','#1C1C1C'],desc:'Versatile chino pants, ideal for casual and business-casual looks. Soft cotton blend.',new:false},
+  {id:7,name:'Linen Kurta',cat:'traditional',price:1100,oldPrice:1350,badge:'new',img:'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&q=80',sizes:['S','M','L','XL'],colors:['#FFFFFF','#F5F0E8','#D4CBBB'],desc:'Breathable linen Kurta, perfect for summer and festive wear. Lightweight and stylish.',new:true},
+  {id:8,name:'Sports Tracksuit',cat:'casual',price:2100,oldPrice:2500,badge:'sale',img:'https://images.unsplash.com/photo-1539794830467-1f1755804d13?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#000000','#1C1C1C','#2563EB'],desc:'Premium tracksuit set for workouts and casual wear. Moisture-wicking fabric.',new:false},
+  // Women's
+  {id:9,name:"Women's Kurti",cat:'women',price:1450,oldPrice:1800,badge:'popular',img:'https://images.unsplash.com/photo-1583846552393-1044a03e4d6e?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#F87171','#FBBF24','#34D399','#60A5FA'],desc:'Beautiful printed Kurti with floral patterns. Comfortable and elegant for everyday wear.',new:false},
+  {id:10,name:'Elegant Saree',cat:'traditional',price:2800,oldPrice:3500,badge:'popular',img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80',sizes:['Free Size'],colors:['#DC2626','#7C3AED','#065F46'],desc:'Premium silk-blend saree for weddings and special occasions. Rich colors with golden border.',new:false},
+  {id:11,name:'Casual Kurti Set',cat:'women',price:1800,oldPrice:2200,badge:'new',img:'https://images.unsplash.com/photo-1617922001439-4a2e6562f328?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#FDE68A','#A7F3D0','#FBCFE8'],desc:'Matching Kurti and palazzo set in trendy prints. Perfect for casual and semi-formal occasions.',new:true},
+  {id:12,name:'Party Dress',cat:'women',price:2400,oldPrice:2900,badge:'new',img:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80',sizes:['XS','S','M','L'],colors:['#000000','#7C3AED','#DC2626'],desc:'Chic party dress with a flattering silhouette. Perfect for evenings and celebrations.',new:true},
+  {id:13,name:'Embroidered Salwar',cat:'traditional',price:2200,oldPrice:2700,badge:'sale',img:'https://images.unsplash.com/photo-1620122830785-a484cfd1c9b7?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#FDE68A','#FCA5A5','#86EFAC'],desc:'Beautifully embroidered Salwar Kameez with intricate threadwork. Ideal for festivals.',new:false},
+  {id:14,name:'Women Casual Shirt',cat:'women',price:950,oldPrice:1200,badge:null,img:'https://images.unsplash.com/photo-1564257577-5c9a0d5adbb3?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#FFFFFF','#F9A8D4','#BAE6FD'],desc:'Relaxed-fit casual shirt for effortless everyday style. Soft cotton in pastel shades.',new:false},
+  {id:15,name:'Denim Jacket',cat:'women',price:2600,oldPrice:3200,badge:'popular',img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80',sizes:['XS','S','M','L'],colors:['#1E3A5F','#374151','#60A5FA'],desc:'Classic denim jacket, a wardrobe essential. Pairs perfectly with dresses and casual wear.',new:false},
+  {id:16,name:'Georgette Saree',cat:'traditional',price:3200,oldPrice:3900,badge:'new',img:'https://images.unsplash.com/photo-1617197767028-e0cc9a2c1e63?w=600&q=80',sizes:['Free Size'],colors:['#C026D3','#0891B2','#D97706'],desc:'Lightweight georgette saree with block printing. Elegant drape for every celebration.',new:true},
+  // Kids
+  {id:17,name:'Kids Dress Set',cat:'kids',price:850,oldPrice:1100,badge:'popular',img:'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=600&q=80',sizes:['2Y','4Y','6Y','8Y','10Y'],colors:['#FCA5A5','#6EE7B7','#93C5FD'],desc:'Cute and comfortable kids dress set. Durable fabric that is easy to wash and maintain.',new:false},
+  {id:18,name:"Boy's Panjabi",cat:'traditional',price:750,oldPrice:950,badge:'sale',img:'https://images.unsplash.com/photo-1560457079-9a878e5f25d5?w=600&q=80',sizes:['2Y','4Y','6Y','8Y','10Y','12Y'],colors:['#FFFFFF','#F9F7F0'],desc:"Traditional Panjabi for boys. Perfect for Eid, weddings, and special occasions.",new:false},
+  {id:19,name:"Girl's Frock",cat:'kids',price:700,oldPrice:900,badge:'new',img:'https://images.unsplash.com/photo-1533827432537-70133748f5c8?w=600&q=80',sizes:['2Y','4Y','6Y','8Y'],colors:['#F9A8D4','#FDE68A','#A5F3FC'],desc:"Adorable frock in vibrant colors with fun prints. Comfortable fit for active little ones.",new:true},
+  {id:20,name:"Kids T-Shirt Pack",cat:'kids',price:600,oldPrice:800,badge:'sale',img:'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80',sizes:['2Y','4Y','6Y','8Y','10Y'],colors:['#FFFFFF','#000000','#FCA5A5','#93C5FD'],desc:"Pack of 3 premium cotton T-shirts for kids. Soft, breathable and durable.",new:false},
+  // More products
+  {id:21,name:'Linen Formal Shirt',cat:'men',price:1350,oldPrice:1650,badge:null,img:'https://images.unsplash.com/photo-1598032895397-b9472444bf93?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#BAE6FD','#FEF9C3'],desc:'Breathable linen formal shirt, perfect for summer office wear.',new:false},
+  {id:22,name:'Slim Fit Trousers',cat:'men',price:1600,oldPrice:2000,badge:'popular',img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80',sizes:['28','30','32','34','36'],colors:['#374151','#1C1C1C','#7F6137'],desc:'Smart slim-fit trousers for formal and business occasions.',new:false},
+  {id:23,name:'Printed Casual Shirt',cat:'casual',price:900,oldPrice:1100,badge:'new',img:'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=600&q=80',sizes:['S','M','L','XL'],colors:['#2563EB','#16A34A','#EA580C'],desc:'Bold printed casual shirt for weekends and outings.',new:true},
+  {id:24,name:'Wedding Sherwani',cat:'traditional',price:4500,oldPrice:5500,badge:'popular',img:'https://images.unsplash.com/photo-1582791694770-cbdc9dda338f?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#F9F7F0','#C4A882','#1C1C1C'],desc:'Premium Sherwani set for weddings and grooms. Exquisite detailing.',new:false},
+  {id:25,name:"Women's Formal Suit",cat:'women',price:3500,oldPrice:4200,badge:'new',img:'https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#000000','#374151','#7F1D1D'],desc:"Professional women's suit for office and formal occasions.",new:true},
+  {id:26,name:'Floral Midi Dress',cat:'women',price:2100,oldPrice:2600,badge:'popular',img:'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80',sizes:['XS','S','M','L'],colors:['#FCA5A5','#FDE68A','#A7F3D0'],desc:'Gorgeous floral midi dress, perfect for outings and casual occasions.',new:false},
+  {id:27,name:"Women's Palazzo Set",cat:'women',price:1700,oldPrice:2100,badge:'sale',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#F0FDF4','#ECFDF5','#FEF3C7'],desc:'Comfortable and stylish palazzo set for daily wear.',new:false},
+  {id:28,name:'Embroidered Kurti',cat:'women',price:1900,oldPrice:2300,badge:'new',img:'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#FDE68A','#FBCFE8','#BAE6FD'],desc:'Hand-embroidered Kurti with fine threadwork. A festive wardrobe essential.',new:true},
+  {id:29,name:"Kids Denim Jacket",cat:'kids',price:950,oldPrice:1200,badge:'popular',img:'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80',sizes:['2Y','4Y','6Y','8Y','10Y'],colors:['#1E3A5F','#374151'],desc:"Trendy denim jacket for kids. A stylish layer for any outfit.",new:false},
+  {id:30,name:"Kids Kurta Pyjama",cat:'kids',price:900,oldPrice:1150,badge:'sale',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',sizes:['2Y','4Y','6Y','8Y','10Y'],colors:['#FFFFFF','#FDE68A','#BAE6FD'],desc:"Beautiful Kurta Pyjama set for kids. Perfect for Eid and celebrations.",new:false},
+  {id:31,name:'Striped Polo',cat:'men',price:850,oldPrice:1050,badge:'popular',img:'https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#BFDBFE','#FFFFFF','#000000'],desc:'Classic striped polo shirt. A timeless piece for smart-casual occasions.',new:false},
+  {id:32,name:'Denim Shorts',cat:'casual',price:800,oldPrice:1000,badge:null,img:'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80',sizes:['28','30','32','34'],colors:['#1E3A5F','#374151'],desc:'Comfortable denim shorts for summer. Perfect with any casual tee.',new:false},
+  {id:33,name:'Party Panjabi',cat:'traditional',price:1850,oldPrice:2250,badge:'new',img:'https://images.unsplash.com/photo-1617922001439-4a2e6562f328?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#F9F7F0','#1C1C1C'],desc:"Elegant Panjabi for parties and celebrations. Rich fabric, refined finish.",new:true},
+  {id:34,name:"Women's Cardigan",cat:'women',price:1600,oldPrice:2000,badge:'sale',img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80',sizes:['XS','S','M','L','XL'],colors:['#F9A8D4','#FBBF24','#A7F3D0','#C4B5FD'],desc:'Cozy knitted cardigan for cool evenings and air-conditioned offices.',new:false},
+  {id:35,name:"Women's Crop Top",cat:'casual',price:750,oldPrice:950,badge:'popular',img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80',sizes:['XS','S','M','L'],colors:['#FFFFFF','#000000','#F9A8D4'],desc:'Trendy crop top in premium stretch fabric. Pairs great with jeans or skirts.',new:false},
+  {id:36,name:'Girls Casual Set',cat:'kids',price:780,oldPrice:980,badge:'new',img:'https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600&q=80',sizes:['2Y','4Y','6Y','8Y'],colors:['#FDE68A','#FBCFE8','#BAE6FD'],desc:"Comfortable casual set for girls. Printed top with matching bottoms.",new:true},
+  {id:37,name:'Boys Chinos',cat:'kids',price:680,oldPrice:850,badge:'sale',img:'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=600&q=80',sizes:['4Y','6Y','8Y','10Y','12Y'],colors:['#C4A882','#374151','#1C1C1C'],desc:"Smart chino pants for boys, perfect for school and outings.",new:false},
+  {id:38,name:'Oversized Hoodie',cat:'casual',price:1900,oldPrice:2300,badge:'new',img:'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#374151','#000000','#1E3A5F','#F9A8D4'],desc:'Cozy oversized hoodie in premium fleece. Perfect for cool evenings.',new:true},
+  {id:39,name:'Printed Saree',cat:'traditional',price:2400,oldPrice:3000,badge:'popular',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',sizes:['Free Size'],colors:['#DC2626','#7C3AED','#0891B2'],desc:'Vibrant printed cotton saree, great for casual and festive occasions.',new:false},
+  {id:40,name:'Casual Blazer',cat:'men',price:3200,oldPrice:3900,badge:'new',img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80',sizes:['S','M','L','XL','XXL'],colors:['#1C1C1C','#374151','#7F6137'],desc:'Smart casual blazer in premium suiting fabric. Elevate any outfit instantly.',new:true},
+];
+
+const REVIEWS = [
+  {name:'Nafisa Akter',loc:'Sylhet City',stars:5,text:'Classy Mart has the best collection in Sylhet! I bought a Saree for Eid and got so many compliments. The quality is exceptional and the price is very reasonable.',avatar:'https://i.pravatar.cc/80?img=47'},
+  {name:'Mohammad Rafiq',loc:'Dargahmahalla',stars:5,text:'Been shopping here for 3 years. Their Panjabi collection is outstanding — perfect fabric, great stitching, and the staff are always helpful. Highly recommended!',avatar:'https://i.pravatar.cc/80?img=52'},
+  {name:'Tania Sultana',loc:'Shahporan Gate',stars:5,text:'I love how Classy Mart combines modern fashion with traditional style. Got an embroidered Kurti for my sister\'s wedding and it was absolutely beautiful.',avatar:'https://i.pravatar.cc/80?img=48'},
+  {name:'Karim Uddin',loc:'Amberkhana, Sylhet',stars:5,text:'Best men\'s collection in town. Their premium shirts and chinos are office-ready and the price is perfect. Will definitely keep coming back!',avatar:'https://i.pravatar.cc/80?img=59'},
+  {name:'Fatema Begum',loc:'Zindabazar',stars:5,text:'Ordered via WhatsApp and received my dress the next day. Amazing service! The Kurti set is exactly as shown. Very happy with Classy Mart.',avatar:'https://i.pravatar.cc/80?img=45'},
+  {name:'Imran Hossain',loc:'Kumarpara, Sylhet',stars:5,text:'The Sherwani I bought for my sister\'s wedding was absolutely stunning. Everyone asked where I got it from. Classy Mart never disappoints!',avatar:'https://i.pravatar.cc/80?img=68'},
+];
+
+// ─── State ───────────────────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem('cm_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('cm_wish') || '[]');
+let currentProduct = null;
+let currentQty = 1;
+let currentSize = '';
+let currentColor = '';
+let shopFilter = 'all';
+let shopSearch = '';
+let maxPrice = 5000;
+let sortMode = 'default';
+
+// ─── Loader ──────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    startCounters();
+    renderHomeProducts();
+    renderReviews();
+    renderShopProducts();
+    startTimer();
+  }, 2000);
+});
+
+// ─── Nav Scroll ──────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── Pages ───────────────────────────────────────────────────────
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'cart') renderCart();
+  if (page === 'checkout') renderCheckout();
+  initFadeUps();
+}
+
+// ─── Mobile Nav ──────────────────────────────────────────────────
+function openMobileNav() { document.getElementById('mobile-nav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+// ─── Dark Mode ───────────────────────────────────────────────────
+function toggleDark() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('dark-toggle').textContent = isDark ? '☀️' : '🌙';
+}
+
+// ─── Counters ────────────────────────────────────────────────────
+function startCounters() {
+  animateCounter('stat1', 5000, 2000);
+  animateCounter('stat2', 500, 1500);
+  animateCounter('stat3', 8, 1000);
+  animateCounter('stat4', 98, 1200);
+}
+function animateCounter(id, target, duration) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start).toLocaleString();
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+// ─── Countdown Timer ─────────────────────────────────────────────
+function startTimer() {
+  const end = new Date().getTime() + 24 * 3600000;
+  setInterval(() => {
+    const now = new Date().getTime();
+    const dist = end - now;
+    if (dist < 0) return;
+    const h = Math.floor((dist % (24 * 3600000)) / 3600000);
+    const m = Math.floor((dist % 3600000) / 60000);
+    const s = Math.floor((dist % 60000) / 1000);
+    const f = n => String(n).padStart(2, '0');
+    const th = document.getElementById('t-h');
+    const tm = document.getElementById('t-m');
+    const ts = document.getElementById('t-s');
+    if (th) th.textContent = f(h);
+    if (tm) tm.textContent = f(m);
+    if (ts) ts.textContent = f(s);
+  }, 1000);
+}
+
+// ─── Fade Up Observer ────────────────────────────────────────────
+function initFadeUps() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initFadeUps);
+
+// ─── Product Card HTML ────────────────────────────────────────────
+function productCardHTML(p, showAddCart = true) {
+  const disc = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  const isWishlisted = wishlist.includes(p.id);
+  return `<div class="product-card" onclick="openProduct(${p.id})">
+    <div class="product-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge}</div>` : ''}
+      <button class="product-wishlist ${isWishlisted ? 'wishlisted' : ''}" onclick="toggleWishlist(event,${p.id})">♡</button>
+      <div class="product-quick" onclick="event.stopPropagation();openProduct(${p.id})">Quick View</div>
+    </div>
+    <div class="product-info">
+      <div class="product-cat">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">
+        <span class="price-current">৳${p.price.toLocaleString()}</span>
+        ${p.oldPrice ? `<span class="price-old">৳${p.oldPrice.toLocaleString()}</span>` : ''}
+        ${disc ? `<span class="price-discount">-${disc}%</span>` : ''}
+      </div>
+      ${showAddCart ? `<button class="btn-add-cart" onclick="event.stopPropagation();quickAddCart(${p.id})">Add to Cart</button>` : ''}
+    </div>
+  </div>`;
+}
+
+// ─── Home Products ────────────────────────────────────────────────
+function renderHomeProducts() {
+  const el = document.getElementById('home-products');
+  if (!el) return;
+  const featured = PRODUCTS.filter(p => p.badge).slice(0, 8);
+  el.innerHTML = featured.map(p => productCardHTML(p)).join('');
+}
+
+// ─── Reviews ─────────────────────────────────────────────────────
+function renderReviews() {
+  const el = document.getElementById('reviews-grid');
+  if (!el) return;
+  el.innerHTML = REVIEWS.map(r => `<div class="review-card">
+    <div class="review-stars">${'★'.repeat(r.stars)}</div>
+    <p class="review-text">"${r.text}"</p>
+    <div class="reviewer">
+      <div class="reviewer-avatar"><img src="${r.avatar}" alt="${r.name}" style="height:100%;object-fit:cover"/></div>
+      <div>
+        <div class="reviewer-name">${r.name}</div>
+        <div class="reviewer-loc">${r.loc}</div>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+// ─── Shop ─────────────────────────────────────────────────────────
+function renderShopProducts() {
+  let prods = [...PRODUCTS];
+  // Filter by pill/category
+  if (shopFilter !== 'all') prods = prods.filter(p => p.cat === shopFilter);
+  // Filter by checkboxes
+  const cats = ['men','women','kids','traditional','casual'].filter(c => {
+    const el = document.getElementById('f-' + c);
+    return el && el.checked;
+  });
+  if (cats.length > 0) prods = prods.filter(p => cats.includes(p.cat));
+  // Search
+  if (shopSearch) prods = prods.filter(p => p.name.toLowerCase().includes(shopSearch.toLowerCase()) || p.cat.toLowerCase().includes(shopSearch.toLowerCase()));
+  // Price
+  prods = prods.filter(p => p.price <= maxPrice);
+  // Sort
+  if (sortMode === 'price-low') prods.sort((a,b) => a.price - b.price);
+  else if (sortMode === 'price-high') prods.sort((a,b) => b.price - a.price);
+  else if (sortMode === 'newest') prods.sort((a,b) => (b.new ? 1 : 0) - (a.new ? 1 : 0));
+
+  const el = document.getElementById('shop-products');
+  const countEl = document.getElementById('shop-count');
+  if (!el) return;
+  if (countEl) countEl.textContent = `Showing ${prods.length} product${prods.length !== 1 ? 's' : ''}`;
+  el.innerHTML = prods.length ? prods.map(p => productCardHTML(p)).join('') : '<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:var(--gray)">No products found for your filters.</div>';
+}
+
+function filterShop(cat) {
+  shopFilter = cat;
+  // Update pills
+  document.querySelectorAll('.filter-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent.toLowerCase() === (cat === 'all' ? 'all' : cat));
+  });
+  renderShopProducts();
+  showPage('shop');
+}
+function setPillFilter(cat, el) {
+  shopFilter = cat;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderShopProducts();
+}
+function searchProducts() {
+  shopSearch = document.getElementById('search-input').value;
+  renderShopProducts();
+}
+function applyFilters() { renderShopProducts(); }
+function updatePriceLabel(v) { maxPrice = parseInt(v); document.getElementById('price-label').textContent = v; }
+function sortProducts(v) { sortMode = v; renderShopProducts(); }
+
+// ─── Product Detail ───────────────────────────────────────────────
+function openProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  currentProduct = p;
+  currentQty = 1;
+  currentSize = p.sizes[0];
+  currentColor = p.colors[0];
+
+  document.getElementById('pd-main-img').src = p.img;
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-cat-label').textContent = p.cat;
+  document.getElementById('pd-desc').textContent = p.desc;
+  document.getElementById('pd-price').textContent = '৳' + p.price.toLocaleString();
+  document.getElementById('pd-qty').textContent = '1';
+
+  const oldEl = document.getElementById('pd-old');
+  const saveEl = document.getElementById('pd-save');
+  if (p.oldPrice) {
+    oldEl.textContent = '৳' + p.oldPrice.toLocaleString();
+    const disc = Math.round((1 - p.price / p.oldPrice) * 100);
+    saveEl.textContent = `Save ${disc}%`;
+  } else { oldEl.textContent = ''; saveEl.textContent = ''; }
+
+  // Thumbs
+  const thumbUrls = [p.img,
+    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=60',
+    'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&q=60',
+  ];
+  document.getElementById('pd-thumbs').innerHTML = thumbUrls.map((u,i) =>
+    `<div class="pd-thumb ${i===0?'active':''}" onclick="changePdImg('${u}',this)"><img src="${u}" alt=""/></div>`
+  ).join('');
+
+  // Sizes
+  document.getElementById('pd-sizes').innerHTML = p.sizes.map((s,i) =>
+    `<button class="size-btn ${i===0?'active':''}" onclick="selectSize('${s}',this)">${s}</button>`
+  ).join('');
+
+  // Colors
+  document.getElementById('pd-colors').innerHTML = p.colors.map((c,i) =>
+    `<div class="color-btn ${i===0?'active':''}" style="background:${c};border:1px solid rgba(0,0,0,0.15)" onclick="selectColor('${c}',this)" title="${c}"></div>`
+  ).join('');
+
+  // Related
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 3);
+  document.getElementById('related-products').innerHTML = related.map(r => productCardHTML(r, false)).join('');
+
+  showPage('product');
+}
+
+function changePdImg(url, el) {
+  document.getElementById('pd-main-img').src = url;
+  document.querySelectorAll('.pd-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectSize(s, el) {
+  currentSize = s;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectColor(c, el) {
+  currentColor = c;
+  document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(delta) {
+  currentQty = Math.max(1, currentQty + delta);
+  document.getElementById('pd-qty').textContent = currentQty;
+}
+function addCurrentToCart() {
+  if (!currentProduct) return;
+  addToCart(currentProduct.id, currentQty, currentSize, currentColor);
+  showToast('Added to cart!');
+}
+
+// ─── Cart ─────────────────────────────────────────────────────────
+function quickAddCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  addToCart(id, 1, p.sizes[0], p.colors[0]);
+  showToast('Added to cart!');
+}
+function addToCart(id, qty, size, color) {
+  const existing = cart.find(x => x.id === id && x.size === size);
+  if (existing) existing.qty += qty;
+  else cart.push({ id, qty, size, color });
+  saveCart();
+  updateCartBadge();
+}
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+function changeCartQty(index, delta) {
+  cart[index].qty = Math.max(1, cart[index].qty + delta);
+  saveCart();
+  renderCart();
+}
+function saveCart() {
+  localStorage.setItem('cm_cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+function updateCartBadge() {
+  const total = cart.reduce((s, x) => s + x.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+function cartSubtotal() {
+  return cart.reduce((s, item) => {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    return s + (p ? p.price * item.qty : 0);
+  }, 0);
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-layout');
+  if (!el) return;
+  if (cart.length === 0) {
+    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 24px">
+      <div style="font-family:var(--font-display);font-size:3rem;color:var(--light-gray);margin-bottom:16px">🛍</div>
+      <h3 style="font-family:var(--font-heading);font-size:1.5rem;margin-bottom:8px">Your cart is empty</h3>
+      <p style="color:var(--gray);margin-bottom:24px">Discover our premium collections and add items to your cart.</p>
+      <button class="btn-primary" onclick="showPage('shop')">Start Shopping</button>
+    </div>`;
+    return;
+  }
+  const subtotal = cartSubtotal();
+  const delivery = subtotal > 2000 ? 0 : 60;
+  const total = subtotal + delivery;
+
+  const itemsHTML = cart.map((item, i) => {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    if (!p) return '';
+    return `<div class="cart-item">
+      <div class="cart-item-img"><img src="${p.img}" alt="${p.name}"/></div>
+      <div>
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-meta">Size: ${item.size} &nbsp;·&nbsp; ৳${p.price.toLocaleString()} each</div>
+        <div class="cart-item-qty">
+          <button onclick="changeCartQty(${i},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeCartQty(${i},1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">
+        <div class="cart-item-total">৳${(p.price * item.qty).toLocaleString()}</div>
+        <span class="cart-remove" onclick="removeFromCart(${i})">Remove</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `<div class="cart-items">
+    <h2 style="font-family:var(--font-heading);font-size:1.4rem;margin-bottom:8px">Cart Items (${cart.reduce((s,x)=>s+x.qty,0)})</h2>
+    <p style="font-size:0.82rem;color:var(--gray);margin-bottom:24px">${delivery === 0 ? '✓ Free delivery applied' : `Add ৳${2000 - subtotal} more for free delivery`}</p>
+    ${itemsHTML}
+  </div>
+  <div class="cart-summary">
+    <h3>Order Summary</h3>
+    <div class="summary-row"><span>Subtotal</span><span>৳${subtotal.toLocaleString()}</span></div>
+    <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? '<span style="color:#16A34A">FREE</span>' : '৳' + delivery}</span></div>
+    <div class="summary-row total"><span>Total</span><span>৳${total.toLocaleString()}</span></div>
+    <button class="btn-checkout" onclick="showPage('checkout')">Proceed to Checkout</button>
+    <button onclick="showPage('shop')" style="width:100%;padding:12px;margin-top:8px;background:transparent;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);border:1px solid var(--light-gray)">Continue Shopping</button>
+  </div>`;
+}
+
+// ─── Checkout ─────────────────────────────────────────────────────
+function renderCheckout() {
+  const subtotal = cartSubtotal();
+  const delivery = subtotal > 2000 ? 0 : 60;
+  const total = subtotal + delivery;
+
+  const itemsHTML = cart.map(item => {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    if (!p) return '';
+    return `<div class="order-item">
+      <span>${p.name} × ${item.qty}</span>
+      <span>৳${(p.price * item.qty).toLocaleString()}</span>
+    </div>`;
+  }).join('');
+
+  const el = document.getElementById('checkout-items');
+  if (el) el.innerHTML = itemsHTML;
+  const st = document.getElementById('co-subtotal');
+  const del = document.getElementById('co-delivery');
+  const tot = document.getElementById('co-total');
+  if (st) st.textContent = '৳' + subtotal.toLocaleString();
+  if (del) del.textContent = delivery === 0 ? 'FREE' : '৳' + delivery;
+  if (tot) tot.textContent = '৳' + total.toLocaleString();
+}
+
+function placeOrder() {
+  const name = document.getElementById('co-name')?.value;
+  const phone = document.getElementById('co-phone')?.value;
+  const address = document.getElementById('co-address')?.value;
+  if (!name || !phone || !address) {
+    alert('Please fill in your name, phone, and address.');
+    return;
+  }
+  cart = [];
+  saveCart();
+  document.getElementById('modal-title').textContent = 'Order Placed! 🎉';
+  document.getElementById('modal-sub').textContent = `Thank you, ${name}! We'll contact you at ${phone} on WhatsApp to confirm your order.`;
+  document.getElementById('success-modal').classList.add('open');
+}
+
+// ─── Wishlist ─────────────────────────────────────────────────────
+function toggleWishlist(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    btn.classList.remove('wishlisted');
+    btn.textContent = '♡';
+  } else {
+    wishlist.push(id);
+    btn.classList.add('wishlisted');
+    btn.textContent = '♥';
+    showToast('Added to wishlist!');
+  }
+  localStorage.setItem('cm_wish', JSON.stringify(wishlist));
+}
+
+// ─── Newsletter ───────────────────────────────────────────────────
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email')?.value;
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  document.getElementById('modal-title').textContent = 'Subscribed! 🎉';
+  document.getElementById('modal-sub').textContent = "You're now on our list. Expect exclusive deals and style tips soon.";
+  document.getElementById('success-modal').classList.add('open');
+  document.getElementById('newsletter-email').value = '';
+}
+
+// ─── Contact Form ─────────────────────────────────────────────────
+function sendContactForm() {
+  const name = document.getElementById('ct-name')?.value;
+  const msg = document.getElementById('ct-msg')?.value;
+  if (!name || !msg) { alert('Please fill in your name and message.'); return; }
+  document.getElementById('modal-title').textContent = 'Message Sent! ✉️';
+  document.getElementById('modal-sub').textContent = `Thanks, ${name}! We'll get back to you shortly.`;
+  document.getElementById('success-modal').classList.add('open');
+  ['ct-name','ct-phone','ct-email','ct-msg'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+}
+
+// ─── Modal ────────────────────────────────────────────────────────
+function closeModal() { document.getElementById('success-modal').classList.remove('open'); }
+document.getElementById('success-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ─── Toast ────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {
+    position: 'fixed', bottom: '100px', right: '32px', background: 'var(--charcoal)', color: 'var(--cream)',
+    padding: '12px 24px', fontSize: '0.82rem', letterSpacing: '0.08em', zIndex: '9999',
+    animation: 'fadeUp 0.3s ease forwards', opacity: '1',
+  });
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2500);
+}
+
+// ─── Init ─────────────────────────────────────────────────────────
+updateCartBadge();
+</script>
+</body>
+</html>
